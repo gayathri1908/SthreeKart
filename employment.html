@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employment for Rural Women</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      color: #ecfdf5;
+      overflow-x: hidden;
+    }
+
+    /* Background with blur and dark overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: url('https://images.indianexpress.com/2018/03/rural1.jpg') no-repeat center center/cover;
+      filter: brightness(0.4) blur(4px);
+      z-index: -2;
+    }
+
+    .overlay {
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: #bbf7d0;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #d1fae5;
+      margin-top: 0.5rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .job-card {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left: 5px solid #10b981;
+      border-radius: 10px;
+      padding: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .job-card:hover {
+      transform: scale(1.02);
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .job-title {
+      font-size: 1.3rem;
+      color: #6ee7b7;
+    }
+
+    .location {
+      font-size: 0.95rem;
+      color: #a7f3d0;
+    }
+
+    .job-description {
+      display: none;
+      margin-top: 0.8rem;
+      color: #e7f9f1;
+    }
+
+    .toggle-btn {
+      margin-top: 10px;
+      background-color: #10b981;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
+    }
+
+    .toggle-btn:hover {
+      background-color: #059669;
+    }
+
+    @media screen and (max-width: 600px) {
+      .job-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <header>
+      <h1>Employment Opportunities for Rural Women</h1>
+      <p>Local businesses helping rural women earn livelihoods near their homes</p>
+    </header>
+
+    <div class="container">
+
+      <div class="job-card">
+        <div class="job-header">
+          <h2 class="job-title">Tailoring Unit Assistant</h2>
+          <span class="location">Tamil Nadu</span>
+        </div>
+        <div class="job-description">
+          <p>Work with a local tailoring collective to stitch school uniforms and women's wear. Basic stitching skills required. Flexible hours, paid per piece.</p>
+        </div>
+        <button class="toggle-btn" onclick="toggleDescription(this)">View Details</button>
+      </div>
+
+      <div class="job-card">
+        <div class="job-header">
+          <h2 class="job-title">Pickle Production Helper</h2>
+          <span class="location">Telangana</span>
+        </div>
+        <div class="job-description">
+          <p>Join a small pickle-making business owned by women. Roles include cutting vegetables, packing jars, labeling. Hygiene training provided.</p>
+        </div>
+        <button class="toggle-btn" onclick="toggleDescription(this)">View Details</button>
+      </div>
+
+      <div class="job-card">
+        <div class="job-header">
+          <h2 class="job-title">Candle Maker – Home Based</h2>
+          <span class="location">Karnataka</span>
+        </div>
+        <div class="job-description">
+          <p>Make decorative and religious candles from home using molds. Materials and training provided. Paid based on quantity delivered weekly.</p>
+        </div>
+        <button class="toggle-btn" onclick="toggleDescription(this)">View Details</button>
+      </div>
+
+      <div class="job-card">
+        <div class="job-header">
+          <h2 class="job-title">Spice Packing & Labeling Worker</h2>
+          <span class="location">Rajasthan</span>
+        </div>
+        <div class="job-description">
+          <p>Join a rural women-run spice business. Your job will include cleaning, drying, packing, and labeling packets of masalas. Work in shifts, local only.</p>
+        </div>
+        <button class="toggle-btn" onclick="toggleDescription(this)">View Details</button>
+      </div>
+
+      <div class="job-card">
+        <div class="job-header">
+          <h2 class="job-title">Delivery & Order Coordinator</h2>
+          <span class="location">Uttar Pradesh</span>
+        </div>
+        <div class="job-description">
+          <p>Help a local women-run bakery by coordinating customer orders over phone and helping with local delivery planning. Mobile phone knowledge required.</p>
+        </div>
+        <button class="toggle-btn" onclick="toggleDescription(this)">View Details</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function toggleDescription(button) {
+      const description = button.previousElementSibling;
+      if (description.style.display === "block") {
+        description.style.display = "none";
+        button.textContent = "View Details";
+      } else {
+        description.style.display = "block";
+        button.textContent = "Hide Details";
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Empowering Rural Women</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.hindustantimes.com/img/2021/08/25/1600x900/845d7a98-7e4f-11eb-a18e-b1f9c8c61071_1615020545232_1629884340029.jpg') no-repeat center center/cover;
+      filter: brightness(0.4) blur(3px);
+      z-index: -1;
+    }
+
+    .content {
+      padding: 2rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #f1f5ff;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #d1d5db;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: #c7d2fe;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      border-left: 5px solid #60a5fa;
+      padding-left: 10px;
+    }
+
+    .card {
+      border-left: 5px solid #60a5fa;
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      background-color: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #93c5fd;
+    }
+
+    .card p {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      color: #e5e7eb;
+    }
+
+    .link-button {
+      background-color: #3b82f6;
+      color: white;
+      padding: 6px 12px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+
+    .link-button:hover {
+      background-color: #2563eb;
+    }
+
+    @media (max-width: 768px) {
+      .card-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+
+    <header>
+      <h1>Empowering Rural Women</h1>
+      <p>Verified Government Schemes and NGO Support</p>
+    </header>
+
+    <h2 class="section-title">Government Schemes</h2>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Stand-Up India Scheme</span>
+        <a class="link-button" href="https://www.standupmitra.in/" target="_blank">Visit Website</a>
+      </div>
+      <p>Provides bank loans between ₹10 lakh and ₹1 crore to SC/ST and women entrepreneurs to start new businesses.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Ujjwala Yojana (PMUY)</span>
+        <a class="link-button" href="https://www.india.gov.in/spotlight/pradhan-mantri-ujjwala-yojana" target="_blank">Visit Website</a>
+      </div>
+      <p>Offers free LPG gas connections to women from BPL households to promote clean cooking fuel in rural areas.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Pradhan Mantri MUDRA Yojana</span>
+        <a class="link-button" href="https://www.mudra.org.in/" target="_blank">Visit Website</a>
+      </div>
+      <p>Provides collateral-free loans for micro and small businesses, with special focus on women entrepreneurs.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>DAY-NRLM (Deendayal Antyodaya Yojana)</span>
+        <a class="link-button" href="https://aajeevika.gov.in/" target="_blank">Visit Website</a>
+      </div>
+      <p>Aims to organize rural poor women into self-help groups (SHGs) and provide them with skill training, loans, and support for livelihoods.</p>
+    </div>
+
+    <h2 class="section-title">NGOs Supporting Rural Women</h2>
+
+    <div class="card">
+      <div class="card-title">
+        <span>PRADAN</span>
+        <a class="link-button" href="https://www.pradan.net/" target="_blank">Visit Website</a>
+      </div>
+      <p>Empowers rural women through self-help groups and supports them in agriculture, livelihoods, and education.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Mann Deshi Foundation</span>
+        <a class="link-button" href="https://www.manndeshifoundation.org/" target="_blank">Visit Website</a>
+      </div>
+      <p>Supports rural women through financial literacy, mobile business schools, and access to micro-loans for entrepreneurship.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Gram Tarang</span>
+        <a class="link-button" href="http://www.gramtarang.org.in/" target="_blank">Visit Website</a>
+      </div>
+      <p>Trains rural women in vocational skills and provides job opportunities in industrial and service sectors.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Navya Disha Trust</span>
+        <a class="link-button" href="http://www.navyadisha.org/" target="_blank">Visit Website</a>
+      </div>
+      <p>Empowers women in rural and urban poor communities through financial inclusion, health awareness, and digital literacy programs.</p>
+    </div>
+
+  </div>
+
+  <script>
+    console.log("Rural Women Empowerment Page Loaded Successfully");
+  </script>
+
+</body>
+</html>

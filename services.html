@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Service Showcase</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Background image with dark blur overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: url('https://thestateofwomen.com/wp-content/uploads/2015/09/international-day-of-rural-women-wp-feat.jpg') no-repeat center center/cover;
+      filter: brightness(0.4) blur(3px);
+      z-index: -2;
+    }
+
+    .content-wrapper {
+      padding: 2em;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    header {
+      text-align: center;
+      color: white;
+      padding: 3em 1em 1.5em 1em;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #f0f0f0;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2em;
+      padding: 2em 1em;
+    }
+
+    .service-box {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .service-box:hover {
+      transform: scale(1.02);
+    }
+
+    .content {
+      padding: 1.2em;
+    }
+
+    .content h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+      font-size: 1.4rem;
+    }
+
+    .content p {
+      font-size: 0.95rem;
+      color: #333;
+      margin-bottom: 0.8em;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #2563eb;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content-wrapper">
+    <header>
+      <h1>Service Rental Showcase</h1>
+      <p>Empowering rural women and vendors with tech-enabled services</p>
+    </header>
+
+    <div class="container">
+      <!-- Service 1 -->
+      <div class="service-box" onclick="window.open('https://wokwi.com/projects/438113199093317633', '_blank')">
+        <div class="content">
+          <h2>Order Receiving Service</h2>
+          <p>Helps vendors receive orders using buzzer + LCD even if their phone is off. Runs on ESP32 and works offline.</p>
+          <p class="price">₹50/month rental</p>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-box" onclick="window.open('https://wokwi.com/projects/438111273015313409', '_blank')">
+        <div class="content">
+          <h2>Rural Employment Service</h2>
+          <p>Lets rural women apply for tailoring, candle making, or food work using buttons and OLED screens.</p>
+          <p class="price">₹100/month rental</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    console.log("Showcase page ready.");
+  </script>
+</body>
+</html>

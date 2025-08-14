@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rural Sales Tracker with Voice</title>
+
+<!-- Optional: use a system font stack for professionalism -->
+<style>
+  :root {
+    --bg-overlay: rgba(17, 24, 39, 0.55);
+    --radius: 14px;
+    --transition: 0.25s cubic-bezier(.4,.2,.2,1);
+    --shadow: 0 20px 40px -10px rgba(0,0,0,0.15);
+    --card-bg: rgba(255,255,255,0.95);
+    --accent: #2563eb;
+    --radius-sm: 8px;
+    --blur-strength: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    min-height: 100vh;
+    color: #1f2937;
+    position: relative;
+    line-height: 1.45;
+    background: #0f172a;
+    overflow-x: hidden;
+  }
+
+  /* Blurred background image with overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url('https://www.financialexpress.com/wp-content/uploads/2024/03/rural-women-entrepreneurship.jpg') center/cover no-repeat fixed;
+    filter: blur(var(--blur-strength));
+    transform: scale(1.05);
+    z-index: -1;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: var(--bg-overlay);
+    z-index: -2;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #f1f5f9;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+
+  .grid {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin-top: 1rem;
+  }
+
+  .card {
+    position: relative;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.5rem 2rem;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+    overflow: hidden;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 32px 60px -15px rgba(0,0,0,0.25);
+  }
+  .card h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .input-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .input-group input {
+    flex: 1;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    transition: border var(--transition);
+    background: #f9f9fb;
+  }
+  .input-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 8px rgba(37,99,235,0.25);
+  }
+
+  .btn {
+    appearance: none;
+    border: none;
+    background: var(--accent);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background var(--transition), transform var(--transition);
+    position: relative;
+  }
+  .btn:hover {
+    background: #1e4ed8;
+    transform: translateY(-1px);
+  }
+  .btn.secondary {
+    background: #f3f4f6;
+    color: #374151;
+  }
+  .btn.secondary:hover {
+    background: #e5e7eb;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  thead {
+    background: #eef2f7;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .insights {
+    margin-top: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    position: relative;
+    line-height: 1.3;
+  }
+  .profit { color: #16a34a; }
+  .loss { color: #dc2626; }
+
+  .small {
+    font-size: 0.7rem;
+    margin-top: 6px;
+    color: #6b7280;
+  }
+
+  #speakBtn {
+    margin-top: 8px;
+  }
+
+  @media (max-width: 640px) {
+    header h1 { font-size: 1.9rem; }
+    .card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Rural Sales Tracker</h1>
+      <p>స్వయంగా అమ్మకాలు ట్రాక్ చేయండి, పెట్టుబడితో లాభం/నష్టం గణించండి, తెలుగు వాయిస్ వివరాలు వినండి</p>
+    </header>
+
+    <div class="grid">
+      <div class="card" aria-label="Daily sales input">
+        <h3>రోజువారీ అమ్మకాల నమోదు</h3>
+        <div class="input-group">
+          <input type="number" id="dailyAmount" placeholder="ఉదాహరణ: 500" min="0" aria-label="Daily sale amount">
+          <button class="btn" onclick="addDailySale()">జోడించండి</button>
+          <button class="btn secondary" onclick="clearSales()">క్లియర్</button>
+        </div>
+        <div class="small">అమ్మకాల డేటా స్థానికంగా బ్రౌజర్‌లో నిల్వ అవుతుంది.</div>
+        <table id="salesTable" aria-label="Sales entries table">
+          <thead>
+            <tr><th>రోజు</th><th>అమ్మకాల మొత్తం (₹)</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card" aria-label="Monthly analysis">
+        <h3>మాసిక విశ్లేషణ</h3>
+        <div class="input-group">
+          <input type="number" id="investment" placeholder="పెట్టుబడి మొత్తం (₹)" min="0" aria-label="Investment amount">
+          <button class="btn" onclick="analyzeMonth()">విశ్లేషించండి</button>
+        </div>
+        <div id="analysisResult" class="insights">డేటా నమోదు చేసి విశ్లేషించండి.</div>
+        <button class="btn" id="speakBtn" style="display:none;" onclick="speakTelugu()">వినండి (Telugu)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load existing sales from localStorage
+    let salesEntries = JSON.parse(localStorage.getItem('salesEntries')) || [];
+    let analysisTextTelugu = '';
+
+    function formatINR(value) {
+      return value.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    function updateTable() {
+      const tbody = document.querySelector('#salesTable tbody');
+      tbody.innerHTML = '';
+      if (salesEntries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="2">ఏమీ రికార్డు లేదు</td></tr>';
+        return;
+      }
+      salesEntries.forEach((amount, index) => {
+        tbody.innerHTML += `<tr><td>రోజు ${index + 1}</td><td>₹${formatINR(amount)}</td></tr>`;
+      });
+    }
+
+    // initialize
+    updateTable();
+
+    function addDailySale() {
+      let raw = document.getElementById('dailyAmount').value;
+      let amount = parseFloat(raw);
+      if (isNaN(amount) || amount <= 0) {
+        alert('దయచేసి సరైన మొత్తం ఇవ్వండి');
+        return;
+      }
+      salesEntries.push(amount);
+      localStorage.setItem('salesEntries', JSON.stringify(salesEntries));
+      updateTable();
+      document.getElementById('dailyAmount').value = '';
+    }
+
+    function analyzeMonth() {
+      let investmentRaw = document.getElementById('investment').value;
+      let investment = parseFloat(investmentRaw);
+      if (isNaN(investment) || investment <= 0) {
+        alert('దయచేసి సరైన పెట్టుబడి మొత్తం ఇవ్వండి');
+        return;
+      }
+
+      if (salesEntries.length === 0) {
+        document.getElementById('analysisResult').innerText = 'అమ్మకాల వివరాలు లేవు. ముందు రోజువారీ అమ్మకాలు జోడించండి.';
+        document.getElementById('speakBtn').style.display = 'none';
+        return;
+      }
+
+      let totalRevenue = salesEntries.reduce((a, b) => a + b, 0);
+      let profitOrLoss = totalRevenue - investment;
+
+      let colorClass = profitOrLoss >= 0 ? 'profit' : 'loss';
+      let label = profitOrLoss >= 0 ? 'లాభం' : 'నష్టం';
+      let resultHTML = `
+        <span class="${colorClass}">
+          మొత్తం అమ్మకాలు: ₹${formatINR(totalRevenue)} | 
+          పెట్టుబడి: ₹${formatINR(investment)} | 
+          ${label}: ₹${formatINR(Math.abs(profitOrLoss))}
+        </span>
+      `;
+
+      document.getElementById('analysisResult').innerHTML = resultHTML;
+      document.getElementById('speakBtn').style.display = 'inline-block';
+
+      analysisTextTelugu = `ఈ నెల మీరు మొత్తం ₹${formatINR(totalRevenue)} సంపాదించారు. మీరు పెట్టుబడి పెట్టిన మొత్తం ₹${formatINR(investment)}. కాబట్టి మీకు ${label} ₹${formatINR(Math.abs(profitOrLoss))} వచ్చింది.`;
+    }
+
+    function speakTelugu() {
+      if (!('speechSynthesis' in window)) {
+        alert('Speech synthesis అనుమతించబడలేదు మీ బ్రౌజర్లో.');
+        return;
+      }
+      let utterance = new SpeechSynthesisUtterance(analysisTextTelugu);
+      utterance.lang = 'te-IN';
+      utterance.rate = 0.9;
+      speechSynthesis.speak(utterance);
+    }
+
+    function clearSales() {
+      if (!confirm('అమ్మకాల డేటాను పూర్తిగా తొలగించాలా?')) return;
+      salesEntries = [];
+      localStorage.removeItem('salesEntries');
+      updateTable();
+      document.getElementById('analysisResult').innerText = 'డేటా నమోదు చేసి విశ్లేషించండి.';
+      document.getElementById('speakBtn').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

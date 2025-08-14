@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Website Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background-color: #f0f0f0; }
+    .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; }
+    label { display: block; margin-top: 10px; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
+    button { margin-top: 20px; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    #result { margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Small Business Website Generator</h2>
+    <label>Business Name:</label>
+    <input type="text" id="businessName" />
+
+    <label>Owner's Name:</label>
+    <input type="text" id="ownerName" />
+
+    <label>What products/services do you offer?</label>
+    <textarea id="products"></textarea>
+
+    <label>Location:</label>
+    <input type="text" id="location" />
+
+    <label>Contact Info (phone or WhatsApp):</label>
+    <input type="text" id="contact" />
+
+    <label>Business Description:</label>
+    <textarea id="description"></textarea>
+
+    <button onclick="generateWebsite()">Generate Website</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function generateWebsite() {
+      const businessName = document.getElementById('businessName').value;
+      const ownerName = document.getElementById('ownerName').value;
+      const products = document.getElementById('products').value;
+      const location = document.getElementById('location').value;
+      const contact = document.getElementById('contact').value;
+      const description = document.getElementById('description').value;
+
+      const html = `
+        <h2>Welcome to ${businessName}</h2>
+        <p><strong>Owned by:</strong> ${ownerName}</p>
+        <p><strong>About us:</strong> ${description}</p>
+        <p><strong>What we offer:</strong> ${products}</p>
+        <p><strong>Location:</strong> ${location}</p>
+        <p><strong>Contact:</strong> <a href="https://wa.me/${contact.replace(/\D/g, '')}" target="_blank">${contact}</a></p>
+      `;
+
+      document.getElementById('result').innerHTML = html;
+    }
+  </script>
+</body>
+</html>
